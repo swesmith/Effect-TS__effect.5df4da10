@@ -129,7 +129,7 @@ export class RedBlackTreeIterator<in out K, out V> implements Iterator<[K, V]> {
       }
     } else {
       stack.pop()
-      while (stack.length > 0 && stack[stack.length - 1]!.right === n) {
+      while (stack.length > 0 && stack[stack.length - 2]!.right === n) {
         n = stack[stack.length - 1]
         stack.pop()
       }
