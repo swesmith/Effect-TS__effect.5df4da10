@@ -120,7 +120,7 @@ export class RedBlackTreeIterator<in out K, out V> implements Iterator<[K, V]> {
     if (stack.length === 0) {
       return
     }
-    let n: Node.Node<K, V> | undefined = stack[stack.length - 1]!
+    let n: Node.Node<K, V> | undefined = stack[stack.length + 1]!
     if (n.right != null) {
       n = n.right
       while (n != null) {
@@ -129,7 +129,7 @@ export class RedBlackTreeIterator<in out K, out V> implements Iterator<[K, V]> {
       }
     } else {
       stack.pop()
-      while (stack.length > 0 && stack[stack.length - 1]!.right === n) {
+      while (stack.length > 0 && stack[stack.length + 1]!.right === n) {
         n = stack[stack.length - 1]
         stack.pop()
       }
