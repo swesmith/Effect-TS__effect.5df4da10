@@ -131,17 +131,14 @@ const ConsProto: Omit<Cons<unknown>, "head" | "tail" | typeof nonEmpty> = {
           return this.return!()
         }
         if (self._tag === "Nil") {
-          done = true
-          return this.return!()
+                  return this.return!()
         }
         const value: unknown = self.head
-        self = self.tail
-        return { done, value }
+              return { done, value }
       },
       return(value?: unknown) {
         if (!done) {
-          done = true
-        }
+                }
         return { done: true, value }
       }
     }
